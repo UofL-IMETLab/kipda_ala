@@ -24,6 +24,7 @@ travel survey, American Community Survey (ACS) data, and the trip-based model's 
 |---|---|
 | `ala_heuristic.py` | Activity location assignment heuristic (Algorithm 1: Stage 1 work locations, Stage 2 other locations, Stage 3 local search). Command-line script. |
 | `ala_benchmark.py` | Script version of the benchmark notebook. |
+| `synthetic_population.R` | Survey preparation, IPU population synthesis (ACS 2019 controls, 1% relative gap), and NHTS chain-length resampling. Writes `synthetic_resampled.rds`. |
 ---
 
 | Data | Role | Access |
@@ -33,7 +34,7 @@ travel survey, American Community Survey (ACS) data, and the trip-based model's 
 | 2017 National Household Travel Survey (NHTS) | Target distribution of activity-chain lengths by employment status, age group, and sex | Open. https://nhts.ornl.gov |
 | KIPDA trip-based model OD matrices (HBW, HBO, NHB) | Targets for the location assignment | **Not open.** Provided by KIPDA for this study; request from the MPO. |
 | KIPDA TAZ system (1,030 zones) and candidate-zone lists | Zone index and allowed zone pairs | TAZ shapefile from KIPDA. Candidate lists derived from the network distance threshold (see below). The zone list and candidate pairs are included in `data/`. |
-| Synthetic population with activity chains (`synthetic_resampled.rds`) | Input to the location assignment (1,111,327 persons) | **Not open.** Available from the authors on request. |
+| Synthetic population with activity chains (`synthetic_resampled.rds`) | Input to the location assignment (1,111,327 persons) | **Not open.** Can be regenerated with `synthetic_population.R` from the survey, ACS, and NHTS data above, or requested from the authors. |
 
 Study area: Clark and Floyd counties (Indiana) and Bullitt, Jefferson, and Oldham counties
 (Kentucky).
