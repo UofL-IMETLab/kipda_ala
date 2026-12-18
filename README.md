@@ -164,6 +164,17 @@ seed 7. Exact solves use up to 24 threads and stop at a 1% relative optimality g
 Script version: `python ala_benchmark.py --pop synthetic_resampled.rds --dir path/to/inputs --task table5`
 (or `--task figure3`).
 
+### Runnable example
+
+The `example/` folder holds the benchmark instance from Table 5 of the paper: 8 TAZs and
+200 agents sampled with seed 7. The target matrices are restricted to these TAZs and rescaled
+to the trips of the sampled agents (HW 142, HO 429, NO 179 trips). To run it:
+
+    python ala_heuristic.py --pop example/population.csv --dir example --out example_out --seed 7
+
+The run takes well under a second (plus a few seconds for Numba compilation on the first run)
+and should report an objective value of 13,811, with <n> of 200 agents completed.
+
 ---
 
 ## Applying the framework to another region
